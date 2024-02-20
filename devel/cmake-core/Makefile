@@ -53,7 +53,7 @@ CONFIGURE_ARGS=	--prefix=${PREFIX} \
 		-DLibArchive_LIBRARY:STRING="/usr/lib/libarchive.so" \
 		${CMAKE_ARGS_COMMON}
 
-.if defined(WITH_CCACHE_BUILD)
+.if defined(WITH_CCACHE_BUILD) && !defined(NO_CCACHE)
 CONFIGURE_ARGS_CACHE=	--enable-ccache
 .endif
 CONFIGURE_ENV=	MAKE=${MAKE}
