@@ -1,6 +1,6 @@
---- Makefile.orig	2026-11-23 23:32:54 UTC
+--- Makefile.orig	2026-06-09 23:08:51 UTC
 +++ Makefile
-@@ -1,16 +1,16 @@
+@@ -1,17 +1,17 @@
 -all: lazy-extractors yt-dlp doc pypi-files
 -all-extra: lazy-extractors yt-dlp-extra doc pypi-files
 +all: lazy-extractors yt-dlp pypi-files
@@ -17,23 +17,56 @@
  # intended use: when building a source distribution,
  # make pypi-files && python3 -m build -sn .
 -pypi-files: AUTHORS Changelog.md LICENSE README.md README.txt supportedsites \
-+pypi-files: Changelog.md LICENSE README.md README.txt supportedsites \
-             completions yt-dlp.1 pyproject.toml devscripts/* test/*
+-            completions yt-dlp.1 pyproject.toml devscripts/* test/*
++pypi-files: Changelog.md LICENSE README.md supportedsites \
++            completions pyproject.toml devscripts/* test/*
  
  .PHONY: all clean clean-all clean-test clean-dist clean-cache \
-@@ -129,27 +129,9 @@ yt-dlp: yt-dlp.zip
+         completions completion-bash completion-fish completion-zsh \
+@@ -29,7 +29,7 @@
+ 	*.mpg *.mpga *.oga *.ogg *.opus *.png *.sbv *.srt *.ssa *.swf *.tt *.ttml *.url *.vtt *.wav *.webloc *.webm *.webp \
+ 	test/testdata/sigs/player-*.js test/testdata/thumbnails/empty.webp "test/testdata/thumbnails/foo %d bar/foo_%d."*
+ clean-dist:
+-	rm -rf yt-dlp.1.temp.md yt-dlp.1 README.txt MANIFEST build/ dist/ .coverage cover/ yt-dlp.tar.gz completions/ \
++	rm -rf MANIFEST build/ dist/ .coverage cover/ yt-dlp.tar.gz completions/ \
+ 	yt_dlp/extractor/lazy_extractors.py *.spec yt-dlp yt-dlp.exe yt_dlp.egg-info/ AUTHORS \
+ 	yt-dlp.zip .ejs-* yt_dlp_ejs/
+ clean-cache:
+@@ -57,11 +57,10 @@
+ MARKDOWN != $(MARKDOWN_CMD)
+ MARKDOWN ?= $(shell $(MARKDOWN_CMD))
+ 
+-install: lazy-extractors yt-dlp yt-dlp.1 completions
++install: lazy-extractors yt-dlp completions
+ 	mkdir -p $(DESTDIR)$(BINDIR)
+ 	install -m755 yt-dlp $(DESTDIR)$(BINDIR)/yt-dlp
+ 	mkdir -p $(DESTDIR)$(MANDIR)/man1
+-	install -m644 yt-dlp.1 $(DESTDIR)$(MANDIR)/man1/yt-dlp.1
+ 	mkdir -p $(DESTDIR)$(SHAREDIR)/bash-completion/completions
+ 	install -m644 completions/bash/yt-dlp $(DESTDIR)$(SHAREDIR)/bash-completion/completions/yt-dlp
+ 	mkdir -p $(DESTDIR)$(SHAREDIR)/zsh/site-functions
+@@ -71,7 +70,6 @@
+ 
+ uninstall:
+ 	rm -f $(DESTDIR)$(BINDIR)/yt-dlp
+-	rm -f $(DESTDIR)$(MANDIR)/man1/yt-dlp.1
+ 	rm -f $(DESTDIR)$(SHAREDIR)/bash-completion/completions/yt-dlp
+ 	rm -f $(DESTDIR)$(SHAREDIR)/zsh/site-functions/_yt-dlp
+ 	rm -f $(DESTDIR)$(SHAREDIR)/fish/vendor_completions.d/yt-dlp.fish
+@@ -129,28 +127,9 @@
  	chmod a+x yt-dlp
  	rm -rf zip
  
 -README.md: $(PY_CODE_FILES) devscripts/make_readme.py
 -	COLUMNS=80 $(PYTHON) yt_dlp/__main__.py --ignore-config --help | $(PYTHON) devscripts/make_readme.py
 -
--issuetemplates: devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/1_broken_site.yml .github/ISSUE_TEMPLATE_tmpl/2_site_feature_request.yml .github/ISSUE_TEMPLATE_tmpl/3_bug_report.yml .github/ISSUE_TEMPLATE_tmpl/4_feature_request.yml .github/ISSUE_TEMPLATE_tmpl/5_question.yml yt_dlp/version.py
+-issuetemplates: devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/1_broken_site.yml .github/ISSUE_TEMPLATE_tmpl/2_site_support_request.yml .github/ISSUE_TEMPLATE_tmpl/3_site_feature_request.yml .github/ISSUE_TEMPLATE_tmpl/4_bug_report.yml .github/ISSUE_TEMPLATE_tmpl/5_feature_request.yml yt_dlp/version.py
 -	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/1_broken_site.yml .github/ISSUE_TEMPLATE/1_broken_site.yml
--	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/2_site_feature_request.yml .github/ISSUE_TEMPLATE/2_site_feature_request.yml
--	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/3_bug_report.yml .github/ISSUE_TEMPLATE/3_bug_report.yml
--	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/4_feature_request.yml .github/ISSUE_TEMPLATE/4_feature_request.yml
--	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/5_question.yml .github/ISSUE_TEMPLATE/5_question.yml
+-	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/2_site_support_request.yml .github/ISSUE_TEMPLATE/2_site_support_request.yml
+-	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/3_site_feature_request.yml .github/ISSUE_TEMPLATE/3_site_feature_request.yml
+-	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/4_bug_report.yml .github/ISSUE_TEMPLATE/4_bug_report.yml
+-	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/5_feature_request.yml .github/ISSUE_TEMPLATE/5_feature_request.yml
+-	$(PYTHON) devscripts/make_issue_template.py .github/ISSUE_TEMPLATE_tmpl/6_question.yml .github/ISSUE_TEMPLATE/6_question.yml
 -
  supportedsites:
  	$(PYTHON) devscripts/make_supportedsites.py supportedsites.md
@@ -49,15 +82,16 @@
  completions/bash/yt-dlp: $(PY_CODE_FILES) devscripts/bash-completion.in
  	mkdir -p completions/bash
  	$(PYTHON) devscripts/bash-completion.py
-@@ -180,21 +162,9 @@ yt-dlp.tar.gz: all
+@@ -181,22 +160,10 @@
  		--exclude '.git' \
  		-- \
  		README.md supportedsites.md Changelog.md LICENSE \
 -		CONTRIBUTING.md Maintainers.md CONTRIBUTORS AUTHORS \
+-		Makefile yt-dlp.1 README.txt completions .gitignore \
 +		Maintainers.md \
- 		Makefile yt-dlp.1 README.txt completions .gitignore \
++		Makefile completions .gitignore \
  		yt-dlp yt_dlp pyproject.toml devscripts test
--
+ 
 -AUTHORS: Changelog.md
 -	@if [ -d '.git' ] && command -v git > /dev/null ; then \
 -	  echo 'Generating $@ from git commit history' ; \
@@ -69,6 +103,7 @@
 -	  echo 'Updating $@ from git commit history' ; \
 -	  $(PYTHON) devscripts/make_changelog.py -v -c > /dev/null ; \
 -	fi
- 
- # The following EJS_-prefixed variables are auto-generated by dlp-bot
+-
+ # The following EJS_-prefixed variables are auto-generated by devscripts/update_ejs.py
  # DO NOT EDIT!
+ EJS_VERSION = 0.8.0
