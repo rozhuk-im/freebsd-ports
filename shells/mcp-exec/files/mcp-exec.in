@@ -1,0 +1,48 @@
+#!/bin/sh
+### Rozhuk Ivan 2026
+### startup script file for mcp-exec
+###
+
+
+# PROVIDE: mcp_exec
+# REQUIRE: DAEMON
+# BEFORE:  LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="mcp_exec"
+rcvar=mcp_exec_enable
+
+load_rc_config $name
+
+: ${mcp_exec_enable="NO"}
+: ${mcp_exec_command="%%PREFIX%%/bin/mcp-exec"}
+: ${mcp_exec_cfgfile="%%PREFIX%%/etc/mcp-exec.ini"}
+: ${mcp_exec_pidfile="/var/run/mcp-exec.pid"}
+: ${mcp_exec_user="nobody"}
+: ${mcp_exec_group="nogroup"}
+: ${mcp_exec_chroot=""}
+: ${mcp_exec_chdir=""}
+
+
+command=${mcp_exec_command}
+command_args="--daemon --config ${mcp_exec_cfgfile} --pidfile ${mcp_exec_pidfile}"
+
+start_precmd="mcp_exec_prestart"
+stop_precmd="mcp_exec_poststop"
+pidfile="${mcp_exec_chroot}${mcp_exec_pidfile}"
+required_dirs=${mcp_exec_chroot}
+required_files="${mcp_exec_chroot}${mcp_exec_cfgfile}"
+
+mcp_exec_prestart()
+{
+	install -m 0600 -o "${mcp_exec_user}" -g "${mcp_exec_group}" /dev/null "${pidfile}"
+}
+
+mcp_exec_poststop()
+{
+	rm -f "${pidfile}"
+}
+
+run_rc_command "$1"
