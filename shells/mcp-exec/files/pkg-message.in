@@ -1,0 +1,31 @@
+[
+{ type: install
+  message: <<EOM
+!!! ATTENTION !!!
+
+Use it at your own risk!
+Preferably run the server in an isolated environment — a virtual machine,
+a container, or a chroot such as https://github.com/rozhuk-im/chroot_env
+(builds read-only chroots with noexec/nosuid write areas on FreeBSD).
+
+Everything the caller asks for is executed on this host, as the user the
+server runs under, and the file tool edits files the same way.
+The built-in guards reduce the blast radius, they do not remove it:
+authentication keeps other clients out, not the client you already trust.
+
+
+You need complete setup!
+
+Copy %%PREFIX%%/etc/mcp-exec.ini.sample to %%PREFIX%%/etc/mcp-exec.ini
+Edit %%PREFIX%%/etc/mcp-exec.ini file and make sure that it is secure enough.
+
+Add to /etc/rc.conf:
+mcp_exec_enable="YES"
+
+Run:
+service mcp-exec restart
+
+
+EOM
+}
+]
