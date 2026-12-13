@@ -1,9 +1,11 @@
 PORTNAME=	kodi
-DISTVERSION=	22.0b1
-PORTREVISION=	5
+DISTVERSION=	22.0rc2
 CATEGORIES=	multimedia java
 MASTER_SITES=	https://mirrors.kodi.tv/build-deps/sources/
-DISTFILES=	apache-groovy-binary-${GROOVY_VERSION}.zip \
+DISTFILES=	libdvdcss-${LIBDVDCSS_VERSION}.tar.bz2 \
+		libdvdnav-${LIBDVDNAV_VERSION}.tar.bz2 \
+		libdvdread-${LIBDVDREAD_VERSION}.tar.bz2 \
+		apache-groovy-binary-${GROOVY_VERSION}.zip \
 		commons-lang3-${COMMONS_LANG_VERSION}-bin.tar.gz \
 		commons-text-${COMMONS_TEXT_VERSION}-bin.tar.gz
 DIST_SUBDIR=	${PORTNAME}
@@ -18,8 +20,8 @@ LICENSE=	GPLv2+
 ONLY_FOR_ARCHS=	aarch64 amd64 armv6 armv7 i386 powerpc64 powerpc64le
 
 BUILD_DEPENDS=	flatbuffers>0:devel/flatbuffers \
-		nlohmann-json>0:devel/nlohmann-json \
-		swig>0:devel/swig
+		meson>0:devel/meson \
+		nlohmann-json>0:devel/nlohmann-json
 LIB_DEPENDS=	libaacs.so:multimedia/libaacs \
 		libass.so:multimedia/libass \
 		libavcodec.so:multimedia/ffmpeg \
@@ -51,23 +53,21 @@ LIB_DEPENDS=	libaacs.so:multimedia/libaacs \
 		libuuid.so:misc/libuuid
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR}
 
-USES=		autoreconf:build cmake:noninja compiler:c++17-lang cpe \
-		desktop-file-utils gettext gmake gnome iconv java:build jpeg \
+USES=		autoreconf:build cmake compiler:c++17-lang cpe \
+		desktop-file-utils gettext gnome iconv java:build jpeg \
 		libtool pkgconfig python sqlite ssl
 
 KODI_CODENAME=		Piers
-LIBDVDCSS_VERSION=	1.4.3-Next-Nexus-Alpha2-2
-LIBDVDNAV_VERSION=	6.1.1-Next-Nexus-Alpha2-2
-LIBDVDREAD_VERSION=	6.1.3-Next-Nexus-Alpha2-2
+# See /tools/depends/target/... for required version.
+LIBDVDCSS_VERSION=	1.5.0
+LIBDVDNAV_VERSION=	7.0.0
+LIBDVDREAD_VERSION=	7.0.1
 GROOVY_VERSION=		4.0.30
 COMMONS_LANG_VERSION=	3.20.0
 COMMONS_TEXT_VERSION=	1.15.0
 
 USE_GITHUB=	yes
-GH_TUPLE=	xbmc:xbmc:${DISTVERSION}-${KODI_CODENAME} \
-		xbmc:libdvdcss:${LIBDVDCSS_VERSION}:libdvdcss/tools/depends/target/libdvdcss/native \
-		xbmc:libdvdnav:${LIBDVDNAV_VERSION}:libdvdnav/tools/depends/target/libdvdnav/native \
-		xbmc:libdvdread:${LIBDVDREAD_VERSION}:libdvdread/tools/depends/target/libdvdread/native
+GH_TUPLE=	xbmc:xbmc:${DISTVERSION}-${KODI_CODENAME}
 
 USE_GNOME=	libxml2
 JAVA_VERSION=	8 11 17 21
@@ -88,10 +88,11 @@ CMAKE_ARGS=	-Dapache-commons-lang_SOURCE_DIR="${WRKSRC}/tools/depends/share/java
 		-DCORE_PLATFORM_NAME:STRING="${KODI_PLATFORM}" \
 		-DCROSSGUID_INCLUDE_DIR="${LOCALBASE}/include" \
 		-DGIT_VERSION="${DISTVERSION}-${KODI_CODENAME}" \
+		-DENABLE_INTERNAL_SWIG=ON \
 		-Dgroovy_SOURCE_DIR="${WRKSRC}/tools/depends/share/groovy" \
-		-DLIBDVDCSS_URL="${DISTDIR}/${PORTNAME}/xbmc-libdvdcss-${LIBDVDCSS_VERSION}_GH0.tar.gz" \
-		-DLIBDVDNAV_URL="${DISTDIR}/${PORTNAME}/xbmc-libdvdnav-${LIBDVDNAV_VERSION}_GH0.tar.gz" \
-		-DLIBDVDREAD_URL="${DISTDIR}/${PORTNAME}/xbmc-libdvdread-${LIBDVDREAD_VERSION}_GH0.tar.gz"
+		-DLIBDVDCSS_URL="${DISTDIR}/${PORTNAME}/libdvdcss-${LIBDVDCSS_VERSION}.tar.bz2" \
+		-DLIBDVDNAV_URL="${DISTDIR}/${PORTNAME}/libdvdnav-${LIBDVDNAV_VERSION}.tar.bz2" \
+		-DLIBDVDREAD_URL="${DISTDIR}/${PORTNAME}/libdvdread-${LIBDVDREAD_VERSION}.tar.bz2"
 CMAKE_ON=	VERBOSE_FIND
 CMAKE_OFF=	ENABLE_INTERNAL_CROSSGUID
 CONFIGURE_ENV=	_CPU_FEATURE="${CPU_FEATURE}"
@@ -152,8 +153,7 @@ AVAHI_CMAKE_BOOL=	ENABLE_AVAHI
 LIBBLURAY_LIB_DEPENDS=	libbluray.so:multimedia/libbluray
 LIBBLURAY_CMAKE_BOOL=	ENABLE_BLURAY
 
-CEC_LIB_DEPENDS=	libcec.so:multimedia/libcec \
-			libp8-platform.so:devel/p8-platform
+CEC_LIB_DEPENDS=	libcec.so:multimedia/libcec
 CEC_CMAKE_BOOL=		ENABLE_CEC
 
 DAV1D_LIB_DEPENDS=	libdav1d.so:multimedia/dav1d
@@ -306,6 +306,9 @@ post-extract:
 post-patch:
 	${REINPLACE_CMD} 's|/usr/share|${LOCALBASE}/share|' \
 		${WRKSRC}/xbmc/platform/linux/input/LibInputSettings.cpp
+
+do-build:
+	${CMAKE_BIN} --build ${BUILD_WRKSRC}
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/docs/manpages/kodi.bin.1 ${STAGEDIR}${PREFIX}/share/man/man1
