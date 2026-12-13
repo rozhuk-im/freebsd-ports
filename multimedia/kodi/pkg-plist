@@ -685,6 +685,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fa_af/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fa_ir/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fi_fi/strings.po
+%%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fil/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fo_fo/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fr_ca/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.fr_fr/strings.po
@@ -698,6 +699,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.is_is/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.it_it/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.ja_jp/strings.po
+%%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.kn_in/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.ko_kr/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.lt_lt/strings.po
 %%DATADIR%%/addons/metadata.album.universal/resources/language/resource.language.lv_lv/strings.po
@@ -766,6 +768,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fa_af/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fa_ir/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fi_fi/strings.po
+%%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fil/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fo_fo/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fr_ca/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.fr_fr/strings.po
@@ -779,6 +782,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.is_is/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.it_it/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.ja_jp/strings.po
+%%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.kn_in/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.ko_kr/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.lt_lt/strings.po
 %%DATADIR%%/addons/metadata.artists.universal/resources/language/resource.language.lv_lv/strings.po
@@ -897,6 +901,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.nb_no/strings.po
 %%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.nl_nl/strings.po
 %%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.pl_pl/strings.po
+%%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.prs/strings.po
 %%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.pt_br/strings.po
 %%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.pt_pt/strings.po
 %%DATADIR%%/addons/metadata.generic.albums/resources/language/resource.language.ro_ro/strings.po
@@ -989,6 +994,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.nb_no/strings.po
 %%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.nl_nl/strings.po
 %%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.pl_pl/strings.po
+%%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.prs/strings.po
 %%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.pt_br/strings.po
 %%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.pt_pt/strings.po
 %%DATADIR%%/addons/metadata.generic.artists/resources/language/resource.language.ro_ro/strings.po
@@ -1086,6 +1092,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.nb_no/strings.po
 %%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.nl_nl/strings.po
 %%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.pl_pl/strings.po
+%%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.prs/strings.po
 %%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.pt_br/strings.po
 %%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.pt_pt/strings.po
 %%DATADIR%%/addons/metadata.themoviedb.org.python/resources/language/resource.language.ro_ro/strings.po
@@ -1112,16 +1119,15 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/LICENSE.txt
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/addon.xml
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/changelog.txt
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/actions.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/api_utils.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/cache.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/data_utils.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/debugger.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/imdbratings.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/settings.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/tmdb.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/traktratings.py
-%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/libs/utils.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/api/fanarttv.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/api/imdb.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/api/tmdb.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/api/trakt.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/art_cache.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/artwork.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/config.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/log.py
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/lib/scraper.py
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/main.py
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/icon.png
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.af_za/strings.po
@@ -1179,6 +1185,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.nb_no/strings.po
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.nl_nl/strings.po
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.pl_pl/strings.po
+%%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.prs/strings.po
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.pt_br/strings.po
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.pt_pt/strings.po
 %%DATADIR%%/addons/metadata.tvshows.themoviedb.org.python/resources/language/resource.language.ro_ro/strings.po
@@ -1723,6 +1730,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/addons/skin.estuary/xml/Includes_Games.xml
 %%DATADIR%%/addons/skin.estuary/xml/Includes_Home.xml
 %%DATADIR%%/addons/skin.estuary/xml/Includes_InfoViewer.xml
+%%DATADIR%%/addons/skin.estuary/xml/Includes_Maps.xml
 %%DATADIR%%/addons/skin.estuary/xml/Includes_MediaMenu.xml
 %%DATADIR%%/addons/skin.estuary/xml/Includes_MusicInfo.xml
 %%DATADIR%%/addons/skin.estuary/xml/Includes_PVR.xml
@@ -2017,12 +2025,19 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/media/icon32x32.png
 %%DATADIR%%/media/icon48x48.png
 %%DATADIR%%/media/icon80x80.png
+%%DATADIR%%/media/qr/games/retroachievements.png
 %%DATADIR%%/media/qr/kodilove/qr-logo.png
 %%DATADIR%%/media/qr/kodilove/qr-popcorn.jpg
 %%DATADIR%%/media/splash.jpg
 %%DATADIR%%/media/vendor_icon.png
 %%DATADIR%%/media/vendor_logo.png
 %%DATADIR%%/privacy-policy.txt
+%%DATADIR%%/python-stubs/xbmc.pyi
+%%DATADIR%%/python-stubs/xbmcaddon.pyi
+%%DATADIR%%/python-stubs/xbmcdrm.pyi
+%%DATADIR%%/python-stubs/xbmcgui.pyi
+%%DATADIR%%/python-stubs/xbmcplugin.pyi
+%%DATADIR%%/python-stubs/xbmcvfs.pyi
 %%DATADIR%%/system/addon-manifest.xml
 %%DATADIR%%/system/certs/cacert.pem
 %%DATADIR%%/system/colors.xml
@@ -2248,6 +2263,7 @@ share/icons/hicolor/scalable/apps/kodi.svg
 %%DATADIR%%/system/shaders/convolutionsep-6x6_d3d.fx
 %%DATADIR%%/system/shaders/guishader_checkerboard_left.hlsl
 %%DATADIR%%/system/shaders/guishader_checkerboard_right.hlsl
+%%DATADIR%%/system/shaders/guishader_clip_vert.hlsl
 %%DATADIR%%/system/shaders/guishader_common.hlsl
 %%DATADIR%%/system/shaders/guishader_default.hlsl
 %%DATADIR%%/system/shaders/guishader_fonts.hlsl
